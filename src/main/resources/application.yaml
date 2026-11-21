@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: ricette
+  # Configurazioni generali
+  config:
+    import:
+      - optional:file:./config/local.properties
+  # Connessione PostgreSQL
+  datasource:
+    url: ${db.url}
+    username: ${db.username}
+    password: ${db.password}
+
+  # Configurazione JPA / Hibernate
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    open-in-view: false
+    properties:
+      hibernate:
+        default_schema: ida
+        format_sql: true
+
+  # Configurazione Liquibase
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    default-schema: ida
+    liquibase-schema: chk-liquibase
+
+# Logging
+logging:
+  level:
+    root: INFO
+    org.hibernate.SQL: DEBUG
