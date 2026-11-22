@@ -10,3 +10,7 @@ databaseChangeLog:
   - include:
       file: changes/003-update-timestamp-trigger.sql
       relativeToChangelogFile: true
+
+  - include:
+      file: changes/004-rename-tables.sql
+      relativeToChangelogFile: true

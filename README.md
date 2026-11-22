@@ -196,6 +196,7 @@ mvn spring-boot:run
 ## Panoramica
 
 Ricette è un progetto personale nato con l'obiettivo di digitalizzare, organizzare e gestire le ricette di cucina.
+L'idea nasce dopo il ritrovamento di ricette gelosamente conservate da mia nonna paterna, Ida Onelia. Le ricette sono scritte su singoli fogli o foglietti; a volte la ricetta è completa, altre ci sono solamente gli ingredienti o solo il procedimento e nessun altra indicazione per capire a cosa si potesse riferire. Ricette nasce quindi proprio per completare queste ricette e tornare ad avere per casa quei profumi che portano indietro nel tempo.
 
 L'applicazione mira a preservare le informazioni originali trascritte dalle ricette cartacee, offrendo al contempo funzionalità aggiuntive attraverso l'integrazione di Large Language Models (LLM).
 
