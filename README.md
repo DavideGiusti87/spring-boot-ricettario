@@ -170,8 +170,8 @@ mvn spring-boot:run
 - [x] Original recipe and AI enrichment data separation
 - [x] Spring Boot project initialization
 - [x] Initial Liquibase changelog preparation
-- [X] Liquibase baseline synchronization
-- [ ] JPA entities and repositories
+- [x] Liquibase baseline synchronization
+- [x] JPA entities and repositories
 - [ ] Recipe management services
 - [ ] REST API implementation
 - [ ] AI provider configuration
@@ -356,8 +356,8 @@ mvn spring-boot:run
 - [x] Separazione dei dati originali dai contenuti generati dall'IA
 - [x] Inizializzazione del progetto Spring Boot
 - [x] Preparazione del changelog iniziale Liquibase
-- [X] Sincronizzazione della baseline Liquibase
-- [ ] Implementazione delle entità JPA e dei repository
+- [x] Sincronizzazione della baseline Liquibase
+- [x] Implementazione delle entità JPA e dei repository
 - [ ] Implementazione dei servizi per la gestione delle ricette
 - [ ] Implementazione delle API REST
 - [ ] Configurazione del provider IA
