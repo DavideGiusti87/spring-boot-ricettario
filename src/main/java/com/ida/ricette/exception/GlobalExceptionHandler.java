@@ -65,6 +65,24 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ApiResponse.failure(errore));
     }
 
+    @ExceptionHandler(DuplicateElementException.class)
+    public ResponseEntity<ApiResponse<Void>> gestisciElementoDuplicato(DuplicateElementException ex) {
+        ApiError.ErrorField campoErrato = new ApiError.ErrorField(ex.getCampo(), ex.getMessaggioCampo());
+
+        ApiError errore = new ApiError(ELEMENTO_DUPLICATO, ex.getMessage(), List.of(campoErrato));
+
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(ApiResponse.failure(errore));
+    }
+
+    @ExceptionHandler(RuntimeException.class)
+    public ResponseEntity<ApiResponse<Void>> gestisciRuntimeException(RuntimeException ex) {
+        log.error("Errore a runtime non gestito", ex);
+
+        ApiError errore = new ApiError(ERRORE_INTERNO, ex.getMessage(), List.of());
+
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ApiResponse.failure(errore));
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiResponse<Void>> gestisciErroreGenerico(Exception ex) {
         log.error("Errore non gestito", ex);

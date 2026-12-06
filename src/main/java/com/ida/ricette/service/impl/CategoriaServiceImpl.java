@@ -2,6 +2,7 @@ package com.ida.ricette.service.impl;
 
 import com.ida.ricette.dto.request.CategoriaRequest;
 import com.ida.ricette.dto.response.CategoriaResponse;
+import com.ida.ricette.exception.DuplicateElementException;
 import com.ida.ricette.mapper.CategoriaMapper;
 import com.ida.ricette.model.Categoria;
 import com.ida.ricette.repository.CategoriaRepository;
@@ -18,7 +19,7 @@ import java.util.UUID;
 @Slf4j
 @Service
 @AllArgsConstructor
-public class CategoriaServiceimpl implements CategoriaService {
+public class CategoriaServiceImpl implements CategoriaService {
 
     private CategoriaRepository categoriaRepository;
     private CategoriaMapper categoriaMapper;
@@ -32,7 +33,8 @@ public class CategoriaServiceimpl implements CategoriaService {
 
         categoriaRepository.findByNome(categoria.getNome()).ifPresent(categoriaDb -> {
             log.error("trovata Categoria già esistente: {}", request.nome());
-            throw new IllegalArgumentException(String.format("Categoria già esistente con nome: %s", request.nome()));
+            throw new DuplicateElementException("nome",String.format("Categoria già esistente: %s", categoria.getNome()));
+
         });
 
         log.debug("Creazione nuova categoria");
