@@ -1,5 +1,6 @@
 package com.ida.ricette.controller;
 
+import com.ida.ricette.dto.common.ApiResponse;
 import com.ida.ricette.dto.request.CategoriaRequest;
 import com.ida.ricette.dto.response.CategoriaResponse;
 import com.ida.ricette.service.CategoriaService;
@@ -21,33 +22,33 @@ public class CategoriaController {
     private CategoriaService categoriaService;
 
     @PostMapping
-    public ResponseEntity<CategoriaResponse> crea(@Valid @RequestBody CategoriaRequest categoriaRequest) {
+    public ResponseEntity<ApiResponse<CategoriaResponse>> crea(@Valid @RequestBody CategoriaRequest categoriaRequest) {
         CategoriaResponse response = categoriaService.crea(categoriaRequest);
-        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.success(response));
     }
 
     @GetMapping("/all")
-    public ResponseEntity<List<CategoriaResponse>> trovaTutte() {
+    public ResponseEntity<ApiResponse<List<CategoriaResponse>>> trovaTutte() {
         List<CategoriaResponse> response = categoriaService.trovaTutte();
-        return ResponseEntity.status(HttpStatus.OK).body(response);
+        return ResponseEntity.status(HttpStatus.OK).body(ApiResponse.success(response));
     }
 
     @GetMapping
-    public ResponseEntity<List<CategoriaResponse>> trovaConId(@RequestParam("idList")
+    public ResponseEntity<ApiResponse<List<CategoriaResponse>>> trovaConId(@RequestParam("idList")
                                                                   @Size(min = 1,message = "La richiesta deve contenere almeno un ID")
                                                                   List<UUID> idList){
         List<CategoriaResponse> response = categoriaService.trovaConId(idList);
-        return ResponseEntity.status(HttpStatus.OK).body(response);
+        return ResponseEntity.status(HttpStatus.OK).body(ApiResponse.success(response));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<CategoriaResponse> modifica(@PathVariable UUID id, @Valid @RequestBody CategoriaRequest request){
+    public ResponseEntity<ApiResponse<CategoriaResponse>> modifica(@PathVariable UUID id, @Valid @RequestBody CategoriaRequest request){
         CategoriaResponse response = categoriaService.modifica(id,request);
-        return ResponseEntity.status(HttpStatus.OK).body(response);
+        return ResponseEntity.status(HttpStatus.OK).body(ApiResponse.success(response));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<CategoriaResponse> cancella(@PathVariable UUID id){
+    public ResponseEntity<Void> cancella(@PathVariable UUID id){
         categoriaService.cancella(id);
         return ResponseEntity.status(HttpStatus.NO_CONTENT).body(null);
     }
